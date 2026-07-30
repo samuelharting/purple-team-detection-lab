@@ -1,0 +1,18 @@
+title: Controlled PowerShell Encoded Command Test
+id: 6d8b699c-e88e-4cd3-a58f-7b860ba5bd62
+status: experimental
+description: Representative lab-only logic for a controlled encoded-command test.
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains: '-EncodedCommand'
+  condition: selection
+falsepositives:
+  - Authorized administrative testing
+level: medium
+tags:
+  - attack.execution
+  - attack.t1059.001
